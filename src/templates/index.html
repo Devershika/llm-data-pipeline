@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Insight Engine — New Query{% endblock %}
+{% block content %}
+  <p class="eyebrow">New query</p>
+  <h1>Generate a business insight</h1>
+  <p class="lede">Upload weekly sales data and pick a date. The pipeline ingests, aggregates, and asks the model to explain what changed — grounded in your history and current market context.</p>
+
+  <form action="/generate" enctype="multipart/form-data" method="post">
+    <div class="field">
+      <label for="file">Sales data (.csv)</label>
+      <input id="file" name="file" type="file" accept=".csv" required>
+    </div>
+    <div class="field">
+      <label for="target_date">Week to analyze</label>
+      <input id="target_date" name="target_date" type="date" required>
+    </div>
+    <button type="submit">Run pipeline ▸</button>
+  </form>
+{% endblock %}

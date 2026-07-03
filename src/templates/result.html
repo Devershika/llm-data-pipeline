@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Insight Engine — Result{% endblock %}
+{% block content %}
+  <p class="eyebrow">{{ current_week }} <span style="color: var(--muted-dim);">vs</span> {{ prior_week }}</p>
+
+  <h1 id="headline" style="min-height: 1.4em;"><span id="typewriter"></span><span class="cursor">▌</span></h1>
+
+  <span class="badge sev-{{ severity }}">{{ severity_label }}</span>
+
+  <p class="lede" style="margin-top: 18px;">{{ explanation }}</p>
+
+  <div class="action">
+    <p class="action-label">Recommended action</p>
+    <p class="action-text">{{ recommended_action }}</p>
+  </div>
+
+  <table class="ledger">
+    <thead>
+      <tr><th></th><th>{{ current_week }}</th><th>{{ prior_week }}</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Revenue</td>
+        <td class="num">${{ current_revenue }}</td>
+        <td class="num muted-cell">${{ prior_revenue }}</td>
+      </tr>
+      <tr>
+        <td>Orders</td>
+        <td class="num">{{ current_orders }}</td>
+        <td class="num muted-cell">{{ prior_orders }}</td>
+      </tr>
+      <tr>
+        <td>Change</td>
+        <td class="num {{ 'positive' if revenue_change_pct >= 0 else 'negative' }}" colspan="2">
+          {{ '+' if revenue_change_pct >= 0 else '' }}{{ revenue_change_pct }}%
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <details class="raw">
+    <summary>Raw metrics JSON</summary>
+    <pre>{{ raw_metrics }}</pre>
+  </details>
+
+  <a href="/" class="btn btn-ghost" style="margin-top: 22px;">← New query</a>
+
+  <style>
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .sev-low { background: rgba(79,209,197,0.12); color: var(--positive); border: 1px solid rgba(79,209,197,0.3); }
+    .sev-medium { background: rgba(242,169,74,0.12); color: var(--accent); border: 1px solid rgba(242,169,74,0.3); }
+    .sev-high { background: rgba(229,99,106,0.12); color: var(--negative); border: 1px solid rgba(229,99,106,0.3); }
+
+    .action {
+      background: var(--panel-raised);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 22px 0;
+    }
+    .action-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 6px 0;
+    }
+    .action-text { margin: 0; font-size: 14px; line-height: 1.5; }
+
+    .ledger {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .ledger th {
+      text-align: right;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 6px 0 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .ledger th:first-child { text-align: left; }
+    .ledger td {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .ledger td:first-child { color: var(--muted); text-align: left; }
+    .num { text-align: right; }
+    .muted-cell { color: var(--muted-dim); }
+    .positive { color: var(--positive); }
+    .negative { color: var(--negative); }
+
+    .cursor {
+      animation: blink 1s step-end infinite;
+      color: var(--accent);
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .raw {
+      margin-top: 20px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .raw summary { cursor: pointer; }
+    .raw pre {
+      background: #0D1219;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      overflow-x: auto;
+      margin-top: 10px;
+      color: var(--muted);
+    }
+  </style>
+
+  <script>
+    const fullText = {{ headline_json | safe }};
+    const el = document.getElementById('typewriter');
+    let i = 0;
+    function type() {
+      if (i <= fullText.length) {
+        el.textContent = fullText.slice(0, i);
+        i++;
+        setTimeout(type, 18);
+      }
+    }
+    type();
+  </script>
+{% endblock %}

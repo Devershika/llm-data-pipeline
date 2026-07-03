@@ -1,0 +1,59 @@
+{
+  "current_week": "2024-W02",
+  "prior_week": "2024-W01",
+  "current_week_metrics": {
+    "year_week": "2024-W02",
+    "total_revenue": 4222200.85,
+    "total_profit": 638705.17,
+    "order_count": 42,
+    "unique_customers": 42
+  },
+  "prior_week_metrics": {
+    "year_week": "2024-W01",
+    "total_revenue": 7806104.6,
+    "total_profit": 1167847.16,
+    "order_count": 70,
+    "unique_customers": 70
+  },
+  "revenue_change_pct": -45.91,
+  "by_region": [
+    {
+      "Region": "East",
+      "revenue": 1519818.45
+    },
+    {
+      "Region": "North",
+      "revenue": 1163917.35
+    },
+    {
+      "Region": "West",
+      "revenue": 968943.1
+    },
+    {
+      "Region": "South",
+      "revenue": 569521.95
+    }
+  ],
+  "top_categories": [
+    {
+      "Category": "Sports",
+      "revenue": 873494.6
+    },
+    {
+      "Category": "Home Decor",
+      "revenue": 707793.1
+    },
+    {
+      "Category": "Toys",
+      "revenue": 632803.0
+    },
+    {
+      "Category": "Books",
+      "revenue": 444388.25
+    },
+    {
+      "Category": "Kitchen",
+      "revenue": 380641.1
+    }
+  ]
+}
